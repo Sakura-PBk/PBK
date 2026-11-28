@@ -1,0 +1,850 @@
+:root {
+  --animation-delay: 0.5s;
+}
+/*=============== HEADER & NAV ===============*/
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--header-background);
+  z-index: var(--z-fixed);
+
+  font-size: var(--header-font-size);
+
+  box-shadow: 0 1px 5px 0 rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+
+  /* 背景收回：等待 0.6s，再用 0.4s 收回；展开也沿用这个 0.4s 时长 */
+  transition:
+    padding-bottom 0.4s ease 0.6s,
+    background-color 0.5s ease;
+}
+
+@media screen and (min-width: 1301px) {
+  /* 桌面端submenu展开时，header下移动画 */
+  .header:has(.nav__menu.show-menu .nav__item:hover > .nav__submenu),
+  .header:has(.nav__menu.show-menu .nav__item:focus-within > .nav__submenu) {
+    padding-bottom: 2rem;
+    /* 背景展开：等待 --animation-delay（当前 0.6s），再向下延伸 */
+    transition-delay: var(--animation-delay), 0s;
+  }
+}
+
+/* search icon点击时，header下移动画 */
+.header:has(
+  .nav__menu.show-menu .search-container .search-input-container.is-open
+) {
+  padding-bottom: 2rem;
+  transition-delay: 0s;
+}
+
+.nav_container {
+  position: relative;
+  padding: 1.6rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.website-name {
+  font-family: "Baloo Chettan 2", sans-serif;
+  font-size: 2.5rem;
+  color: var(--text-color);
+  cursor: pointer;
+
+  position: absolute;
+  left: 50%;
+  top: 2.5rem;
+  transform: translate(-50%, -50%);
+}
+
+/*=============== 主菜单开关与图标切换 ===============*/
+.nav__toggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+
+  font-size: 1.8rem;
+  color: var(--text-color);
+}
+
+.nav__toggle i {
+  /* 两个图标放进同一个网格单元格，实现重叠 */
+  grid-area: 1 / 1;
+  /* 按钮图标切换：menu 与 close 用 0.4s 交叉淡入淡出，无延迟 */
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.nav__icon-menu {
+  opacity: 1;
+}
+
+.nav__icon-close {
+  opacity: 0;
+}
+
+/* 按钮处于展开状态 */
+.nav__toggle[aria-expanded="true"] .nav__icon-menu {
+  opacity: 0;
+}
+
+.nav__toggle[aria-expanded="true"] .nav__icon-close {
+  opacity: 1;
+}
+
+/*=============== FOR LARGER DEVIVES ===============*/
+
+/* nav menu */
+.nav__menu {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+
+  opacity: 0;
+  visibility: hidden;
+  /* 整组导航关闭：立即淡出，持续 0.4s；结束后才隐藏并停止交互 */
+  transition:
+    opacity 0.4s,
+    visibility 0s 0.4s;
+}
+
+.nav__menu.show-menu {
+  opacity: 1;
+  visibility: visible;
+  /* 整组导航打开：立即可见，再用 0.4s 淡入 */
+  transition:
+    opacity 0.4s,
+    visibility 0s;
+}
+
+.nav__list,
+.nav__actions {
+  display: flex;
+  flex-direction: row;
+  gap: 1.88rem;
+}
+
+.nav__submenu-toggle i,
+.nav__link > i {
+  display: none;
+}
+
+/* ===== nav menu - left section ===== */
+.nav__item {
+  /* 主菜单 hover：其他菜单项变淡/恢复均用 0.4s，无延迟 */
+  transition: opacity 0.4s;
+  position: relative;
+}
+
+.nav__list span {
+  color: var(--text-color);
+}
+
+/* 淡化未选中的字 */
+.nav__list:has(.nav__item:hover) .nav__item:not(:hover) {
+  opacity: 0.4;
+}
+
+/* nav list - submenu */
+.nav__submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  display: flex;
+  gap: 2rem;
+  width: max-content;
+  padding-top: 1.5rem;
+  padding-left: 2.2rem;
+
+  opacity: 0;
+  visibility: hidden;
+  /* 子菜单收起：hover 和内部焦点都离开后，等 0.6s，再淡出 0.3s
+     visibility 在 0.9s 后隐藏（0.6s 等待 + 0.3s 淡出），改时长时同步修改 */
+  transition:
+    opacity 0.3s 0.6s,
+    visibility 0s 0.9s;
+}
+
+.nav__submenu.submenu-texts {
+  left: -5rem;
+}
+
+.nav__submenu.submenu-traces {
+  left: -13rem;
+}
+
+/* 桌面端：鼠标悬浮或焦点进入时展开子菜单 */
+@media screen and (min-width: 601px) {
+  .nav__item:hover > .nav__submenu,
+  .nav__item:focus-within > .nav__submenu {
+    opacity: 1;
+    visibility: visible;
+    /* 子菜单展开：等 --animation-delay（当前 0.6s）后可见，再用 0.4s 淡入 */
+    transition:
+      opacity 0.4s var(--animation-delay),
+      visibility 0s var(--animation-delay);
+  }
+}
+
+.nav__submenu a {
+  color: var(--text-color);
+  /* 子菜单链接 hover：其他链接变淡/恢复均用 0.3s，无延迟 */
+  transition: opacity 0.3s;
+}
+
+/* 淡化未选中的字 */
+.nav__submenu:has(a:hover) a:not(:hover) {
+  opacity: 0.4;
+}
+
+/* ===== nav menu - right section ===== */
+.nav__actions-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.nav__actions-item i {
+  font-size: 1.5rem;
+  color: var(--text-color);
+}
+/* ----------- CHANGE LANGUAGE FUNCTION ---------- */
+.change-language-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate; /* 将背景的层叠范围限制在这个容器里 */
+  transition: transform var(--icon-rise-speed);
+}
+
+.change-language-container:hover {
+  transform: translateY(var(--icon-rise-height));
+}
+
+.current-language {
+  height: 2rem; /* 给下方language-options::before 定位用 */
+  width: 3.2rem;
+
+  display: flex;
+  justify-content: space-between;
+  z-index: 2;
+  align-items: center;
+}
+
+.language-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  /* 控制到current-language底部的间距 */
+  padding-top: 0.6rem;
+
+  padding-bottom: 1rem;
+
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0s 0.3s;
+}
+
+.change-language-container.is-open .language-options {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.3s,
+    visibility 0s;
+}
+
+.language-options button {
+  text-align: left;
+}
+
+.current-language span,
+.language-options button {
+  color: var(--text-color);
+  transition:
+    text-shadow 0.3s,
+    color 0.3s;
+}
+
+.change-language-container.is-open .current-language span:hover,
+.language-options button:hover {
+  text-shadow:
+    0 0 4px var(--black-color),
+    0 0 8px var(--black-color),
+    0 0 10px var(--black-color),
+    0 0 20px var(--black-color);
+  color: var(--white-color);
+}
+
+/* 整个语言菜单的背景：从选项区域向上包住当前语言 */
+.language-options::before {
+  content: "";
+  position: absolute;
+
+  /* 向上覆盖按钮的 2rem 高度，再额外留 0.5rem */
+  top: calc(-2rem - 0.5rem);
+  bottom: 0;
+
+  /* 背景向左右扩展，但文字位置不变 */
+  left: -0.8rem;
+  right: -0.5rem;
+
+  background-color: var(--header-background);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ----------- CHANGE LIGHT / DARK THEME FUNCTION ---------- */
+
+.change-mode-container {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.change-mode-container i {
+  /* 两个图标放进同一个网格单元格，实现重叠 */
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+
+.change-mode-container .day-icon {
+  color: var(--black-color);
+}
+
+.change-mode-container .night-icon {
+  color: var(--white-color);
+}
+
+.change-mode-container:hover i {
+  transform: translateY(var(--icon-rise-height));
+}
+
+/* day 显现速度 */
+.day-icon {
+  opacity: 1;
+  transition:
+    opacity 1.5s ease-out 0.3s,
+    transform var(--icon-rise-speed);
+}
+
+/* night 消失速度 */
+.night-icon {
+  opacity: 0;
+  transition:
+    opacity 0.4s ease-in,
+    transform var(--icon-rise-speed);
+}
+
+/* day 消失速度 */
+.change-mode-container.is-dark .day-icon {
+  opacity: 0;
+  transition:
+    opacity 0.4s ease-in,
+    transform var(--icon-rise-speed);
+}
+
+/* night 显现速度 */
+.change-mode-container.is-dark .night-icon {
+  opacity: 1;
+  transition:
+    opacity 1s ease-out 0.2s,
+    transform var(--icon-rise-speed);
+}
+
+/* ----------- SEARCH FUCTION ---------- */
+.search-container {
+  position: relative;
+  height: 1.5rem; /* 给下方language-options::before 定位用 */
+  width: 1.5rem;
+}
+
+.search-input-container {
+  position: absolute;
+  right: 0;
+  top: 100%;
+
+  padding-top: 0.6rem;
+
+  width: min(22rem, calc(100vw - 5rem));
+
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.8s,
+    visibility 0s 0.8s;
+}
+
+.search-input-container.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.4s,
+    visibility 0s;
+}
+
+.search-toggle,
+.search-submit {
+  display: grid;
+  place-items: center;
+
+  transition: transform var(--icon-rise-speed);
+}
+
+.search-toggle:hover {
+  transform: translateY(var(--icon-rise-height));
+}
+
+.search-submit:hover {
+  transform: translateX(0.6rem) scaleX(1.2);
+}
+
+.search-input-container input {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0.6rem;
+  padding-bottom: 0.3rem;
+
+  border: none;
+  background-color: transparent;
+  border-bottom: 1px solid #999;
+
+  font: inherit;
+  font-size: var(--header-font-size);
+  color: var(--text-color);
+}
+
+.search-input-container input:focus {
+  outline: none;
+  border-bottom-color: var(--text-color);
+}
+/*=============== FOR MEDDIAN DESKTOP ===============*/
+
+@media screen and (min-width: 601px) and (max-width: 1300px) {
+  /* 中屏搜索框横向展开，不增加 Header 的底部高度 */
+  .header:has(
+    .nav__menu.show-menu .search-container .search-input-container.is-open
+  ) {
+    padding-bottom: 0;
+  }
+
+  .nav_container {
+    display: grid;
+    /* 第一行是菜单按钮，第二行是整个菜单 */
+    grid-template-rows: 2rem 0fr;
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 0;
+
+    /* 主菜单下拉速度 */
+    transition:
+      grid-template-rows 0.4s ease,
+      gap 0.4s ease;
+  }
+
+  /* 主菜单展开：第二行恢复内容高度，同时增加间距 */
+  .nav_container:has(.nav__menu.show-menu) {
+    grid-template-rows: 2rem 1fr;
+    gap: 1.6rem;
+  }
+
+  .website-name {
+    white-space: nowrap;
+  }
+
+  .nav__menu {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 1.6rem; /* 导航链接与功能区之间的间距 */
+    width: 100%;
+
+    min-height: 0;
+    overflow: hidden;
+
+    /* 主菜单关闭时，里面整组文字和功能按钮的消失速度 */
+    transition:
+      opacity 0.3s ease,
+      visibility 0s 0.4s;
+  }
+
+  /* 收起过程中保持内部内容尺寸，由外层裁切 */
+  .nav__menu > * {
+    flex-shrink: 0;
+  }
+
+  .nav__menu.show-menu {
+    /* 主菜单打开时，里面整组文字和功能按钮的显现速度 */
+    transition:
+      opacity 1s ease,
+      visibility 0s;
+
+    /* 高度动画结束后，允许语言和搜索面板伸出
+       要和高度动画时长一致 */
+    animation: menu-overflow-visible 0s 0.4s forwards;
+  }
+
+  @keyframes menu-overflow-visible {
+    to {
+      overflow: visible;
+    }
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 1.6rem; /* 导航链接与之间的间距 */
+  }
+
+  /* ----------- 子菜单展开动画 ---------- */
+  .nav__item {
+    transition:
+      opacity 0.4s,
+      padding-left 0.4s;
+  }
+
+  .nav__item:hover,
+  .nav__item:focus-within {
+    padding-left: 1rem;
+  }
+
+  /* 只有带子菜单的菜单项才需要两行布局 */
+  .nav__item:has(> .nav__submenu) {
+    display: grid;
+    grid-template-rows: min-content 0fr;
+
+    transition:
+      grid-template-rows 0.35s ease var(--animation-delay),
+      opacity 0.4s,
+      padding-left 0.4s;
+  }
+
+  /* 悬浮展开子菜单 */
+  .nav__item:has(> .nav__submenu):hover,
+  .nav__item:has(> .nav__submenu):focus-within {
+    grid-template-rows: min-content 1fr;
+  }
+
+  .nav__submenu {
+    position: static; /* 回到正常布局，能够撑高父元素 */
+
+    min-height: 0;
+    overflow: hidden;
+
+    padding-left: 2.5rem; /* 次级导航链接左缩进 */
+    padding-top: 0;
+    gap: 3rem; /* 次级导航链接之间的间距 */
+
+    /* 子菜单消失的动画速度 */
+    transition:
+      opacity 0.25s ease var(--animation-delay),
+      visibility 0s calc(0.35s + var(--animation-delay));
+  }
+
+  .nav__submenu > li {
+    flex-shrink: 0;
+    margin-top: 1rem; /* 次级导航与主导航字之间的间距 */
+  }
+
+  /* 悬浮展开子菜单*/
+  .nav__item:hover > .nav__submenu,
+  .nav__item:focus-within > .nav__submenu {
+    /* 子菜单显现速度  */
+    transition:
+      opacity 0.25s ease var(--animation-delay),
+      visibility 0s var(--animation-delay);
+  }
+
+  /* 子菜单文字悬浮动画 */
+  .nav__submenu a {
+    display: inline-block;
+  }
+
+  .nav__submenu.submenu-texts {
+    left: 0;
+  }
+
+  .nav__submenu.submenu-traces {
+    left: 0;
+  }
+
+  /* ----------- 功能区 ---------- */
+
+  .nav__actions {
+    gap: 1.6rem; /* 功能按钮之间的间距 */
+    position: relative;
+    width: 100%; /* 占满可用宽度，让搜索框随剩余空间缩放 */
+  }
+
+  .current-language {
+    width: 3.5rem;
+  }
+
+  .nav__actions-item:has(.search-container) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-container {
+    width: 100%;
+  }
+
+  .search-input-container {
+    left: calc(1.5rem + 2rem); /* 搜索图标宽度 + 间距 */
+    top: 50%;
+    transform: translateY(-50%);
+    padding-top: 0;
+    gap: 0.2rem;
+
+    width: auto;
+    max-width: 22rem;
+  }
+
+  .search-input-container input {
+    padding-top: 0.2rem;
+  }
+}
+
+/*=============== FOR SMALL MOBILE DEVIVES ===============*/
+
+/* ----------- 主菜单展开动画 ---------- */
+
+@media screen and (max-width: 600px) {
+  .nav_container {
+    padding: 1.25rem 1.25rem; /* 总体的左右上下预留间距 */
+
+    display: grid;
+    /* 第一行是菜单按钮，第二行是整个菜单 */
+    grid-template-rows: 2rem 0fr;
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 0;
+
+    /* 主菜单下拉速度 */
+    transition:
+      grid-template-rows 0.4s ease,
+      gap 0.4s ease;
+  }
+
+  /* 主菜单展开：第二行恢复内容高度，同时增加间距 */
+  .nav_container:has(.nav__menu.show-menu) {
+    grid-template-rows: 2rem 1fr;
+    gap: 1.8rem; /* 主菜单与header之间的间距 */
+  }
+
+  .website-name {
+    font-size: 2rem;
+    white-space: nowrap;
+
+    left: 51%;
+    top: calc(1.2rem + 1rem);
+  }
+
+  .nav__menu {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 1.4rem; /* 导航链接与功能区之间的间距 */
+
+    min-height: 0;
+    overflow: hidden;
+
+    /* 主菜单关闭时，里面整组文字和功能按钮的消失速度 */
+    transition:
+      opacity 0.3s ease,
+      visibility 0s 0.4s;
+  }
+
+  /* 收起过程中保持内部内容尺寸，由外层裁切 */
+  .nav__menu > * {
+    flex-shrink: 0;
+  }
+
+  .nav__menu.show-menu {
+    /* 主菜单打开时，里面整组文字和功能按钮的显现速度 */
+    transition:
+      opacity 1s ease,
+      visibility 0s;
+
+    /* 高度动画结束后，允许语言和搜索面板伸出
+       要和高度动画时长一致 */
+    animation: menu-overflow-visible 0s 0.4s forwards;
+  }
+
+  @keyframes menu-overflow-visible {
+    to {
+      overflow: visible;
+    }
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 1rem; /* 导航链接之间的间距 */
+  }
+
+  .nav__item-heading,
+  .nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .nav__submenu-toggle i,
+  .nav__link > i {
+    display: inline-block;
+    font-size: var(--header-font-size);
+    color: var(--text-color);
+
+    /* 图标旋转结束动画 */
+    transition: transform 400ms;
+  }
+
+  /* ----------- 子菜单展开动画 ---------- */
+
+  /* 只有带子菜单的菜单项才需要两行布局 */
+  .nav__item:has(> .nav__submenu) {
+    display: grid;
+    grid-template-rows: min-content 0fr;
+
+    transition:
+      grid-template-rows 0.35s ease,
+      opacity 0.4s,
+      padding-left 0.4s;
+  }
+
+  .nav__item:has(> .nav__submenu).is-open {
+    grid-template-rows: min-content 1fr;
+    padding-left: 1rem;
+  }
+
+  .nav__submenu {
+    position: static; /* 回到正常布局，能够撑高父元素 */
+    flex-direction: column;
+
+    min-height: 0;
+    overflow: hidden;
+
+    padding-left: 1.88rem; /* 次级导航链接左缩进 */
+    padding-right: 1rem; /* 防止文字被裁切 */
+    padding-top: 0;
+    gap: 1rem; /* 次级导航链接之间的间距 */
+
+    /* 子菜单消失的动画速度 */
+    transition:
+      opacity 0.25s ease,
+      visibility 0s calc(0.35s + 0);
+  }
+
+  .nav__submenu > li {
+    flex-shrink: 0;
+  }
+
+  /* 图标旋转开始动画 */
+  .nav__item.is-open i {
+    transform: rotate(270deg);
+    transition: transform 600ms ease-out;
+  }
+
+  .nav__item.is-open > .nav__submenu {
+    opacity: 1; /* 次级导航链接下拉高度 */
+    visibility: visible;
+
+    /* 子菜单显现速度 */
+    transition:
+      opacity 0.25s ease var(--animation-delay),
+      visibility 0s var(--animation-delay);
+    transition-delay: 0s; /* 手机端展开时立即显示并淡入 */
+  }
+
+  /* 子菜单文字悬浮动画 */
+  .nav__submenu a {
+    display: inline-block;
+    transition:
+      opacity 0.3s,
+      padding-left 0.4s;
+  }
+
+  .nav__submenu a:hover {
+    padding-left: 0.8rem;
+  }
+
+  .nav__submenu > li:first-child {
+    margin-top: 1rem; /* 子菜单与主菜单之间的间距 */
+  }
+
+  .nav__submenu.submenu-texts {
+    left: 0;
+  }
+
+  .nav__submenu.submenu-traces {
+    left: 0;
+  }
+
+  /* ----------- 功能区 ---------- */
+
+  .nav__actions {
+    gap: 1.6rem; /* 功能按钮之间的间距 */
+    position: relative;
+  }
+
+  .current-language {
+    width: 4rem;
+  }
+
+  /* 手机端功能区：取消悬浮抬升及搜索箭头的位移、拉伸 */
+  .change-language-container:hover,
+  .change-mode-container:hover i,
+  .search-toggle:hover,
+  .search-submit:hover {
+    transform: none;
+  }
+
+  .search-container {
+    position: static; /* 不再作为搜索面板的定位参照 */
+  }
+
+  .search-input-container {
+    left: 0;
+    right: auto; /* 取消原来的右对齐 */
+
+    padding-top: 0.4rem;
+
+    width: min(22rem, calc(100vw - 2.5rem));
+  }
+
+  .search-input-container input {
+    padding-top: 0.2rem;
+  }
+}
+
+.x {
+  transition:
+    opacity 0.4s 0.2s,
+    visibility 0s;
+}

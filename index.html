@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PBK website</title>
+
+    <link rel="icon" href=".images\icons\website thumbnail.png" />
+
+    <!--=============== REMIXICONS ===============-->
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+
+    <!--=============== GOOGLE FONTS ===============-->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ephesis&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style/general.css" />
+    <link rel="stylesheet" href="style/header.css" />
+  </head>
+
+  <body>
+    <header class="header" id="header">
+      <nav class="nav_container">
+        <!-- toggle button -->
+        <button
+          class="nav__toggle"
+          id="nav-toggle"
+          type="button"
+          aria-label="打开菜单"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <i class="ri-menu-line nav__icon-menu" aria-hidden="true"></i>
+          <i class="ri-close-large-line nav__icon-close" aria-hidden="true"></i>
+        </button>
+
+        <!-- website-name -->
+        <a href="index.html" class="website-name">PBK SAKURA</a>
+
+        <!-- nav-menu -->
+        <div class="nav__menu" id="nav-menu">
+          <!-- left section -->
+          <ul class="nav__list">
+            <li class="nav__item">
+              <div class="nav__item-heading">
+                <a href="works.html" class="nav__link">
+                  <span>Works</span>
+                </a>
+
+                <button
+                  class="nav__submenu-toggle"
+                  type="button"
+                  aria-label="展开 Works 子菜单"
+                  aria-expanded="false"
+                  aria-controls="works-submenu"
+                >
+                  <i class="ri-shapes-line" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <!-- Works 的子菜单 -->
+              <ul class="nav__submenu" id="works-submenu">
+                <li><a href="#">Sculpture</a></li>
+                <li><a href="#">Art &amp; Design</a></li>
+                <li><a href="#">Drawing</a></li>
+                <li><a href="#">Digital</a></li>
+              </ul>
+            </li>
+
+            <li class="nav__item">
+              <a href="about.html" class="nav__link">
+                <span>About</span>
+                <i class="ri-contacts-line" aria-hidden="true"></i>
+              </a>
+            </li>
+
+            <li class="nav__item">
+              <div class="nav__item-heading">
+                <a href="#" class="nav__link">
+                  <span>Texts</span>
+                </a>
+
+                <button
+                  class="nav__submenu-toggle"
+                  type="button"
+                  aria-label="展开 Texts 子菜单"
+                  aria-expanded="false"
+                  aria-controls="texts-submenu"
+                >
+                  <i class="ri-quill-pen-ai-line" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <!-- Texts 的子菜单 -->
+              <ul class="nav__submenu submenu-texts" id="texts-submenu">
+                <li><a href="#">Reviews</a></li>
+                <li><a href="#">Reflections</a></li>
+              </ul>
+            </li>
+
+            <li class="nav__item">
+              <div class="nav__item-heading">
+                <a href="#" class="nav__link">
+                  <span>Traces</span>
+                </a>
+
+                <button
+                  class="nav__submenu-toggle"
+                  type="button"
+                  aria-label="展开 Traces 子菜单"
+                  aria-expanded="false"
+                  aria-controls="texts-submenu"
+                >
+                  <i class="ri-bookmark-3-line" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <!-- Traces 的子菜单 -->
+              <ul class="nav__submenu submenu-traces" id="traces-submenu">
+                <li><a href="#">Books</a></li>
+                <li><a href="#">Films &amp; TVs</a></li>
+                <li><a href="#">Animations</a></li>
+                <li><a href="#">Albums</a></li>
+              </ul>
+            </li>
+          </ul>
+
+          <!-- right-section -->
+          <div class="nav__actions">
+            <div class="nav__actions-item">
+              <!-- 语言切换 -->
+              <div class="change-language-container">
+                <button
+                  class="current-language js-current-language"
+                  aria-expanded="false"
+                  type="button"
+                >
+                  <span>ZH</span>
+                  <i aria-hidden="true" class="ri-arrow-down-double-line"></i>
+                </button>
+                <div class="language-options js-language-options">
+                  <button type="button">EN</button>
+                  <button type="button">JP</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 主题切换 -->
+            <div class="nav__actions-item">
+              <button
+                class="change-mode-container"
+                id="mode-change"
+                type="button"
+                aria-label="日夜主题切换"
+              >
+                <i
+                  aria-hidden="true"
+                  class="ri-sun-line day-icon"
+                  id="light"
+                ></i>
+                <i
+                  aria-hidden="true"
+                  class="ri-moon-line night-icon"
+                  id="dark"
+                ></i>
+              </button>
+            </div>
+
+            <!-- 搜索功能 -->
+            <div class="nav__actions-item">
+              <div class="search-container" id="search-container">
+                <!-- 打开、关闭搜索栏 -->
+                <button
+                  class="search-toggle"
+                  id="search-toggle"
+                  type="button"
+                  aria-label="打开搜索"
+                  aria-expanded="false"
+                  aria-controls="search-panel"
+                >
+                  <i class="ri-search-line" aria-hidden="true"></i>
+                </button>
+
+                <div class="search-input-container" id="search-panel">
+                  <input
+                    type="text"
+                    placeholder="Search for a work, title, music ..."
+                    aria-label="搜索作品、标题或音乐"
+                  />
+
+                  <!-- 执行搜索 -->
+                  <button class="search-submit" type="button" aria-label="搜索">
+                    <i class="ri-arrow-right-long-line" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <script src="scripts/header.js"></script>
+  </body>
+</html>
