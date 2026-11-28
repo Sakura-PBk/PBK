@@ -146,9 +146,15 @@
   color: var(--text-color);
 }
 
-/* 淡化未选中的字 */
-.nav__list:has(.nav__item:hover) .nav__item:not(:hover) {
-  opacity: 0.4;
+/* 中、大屏且主要输入设备支持悬停时，才启用悬停淡化 */
+@media (min-width: 601px) and (hover: hover) and (pointer: fine) {
+  .nav__list:has(.nav__item:hover) .nav__item:not(:hover) {
+    opacity: 0.4;
+  }
+
+  .nav__submenu:has(a:hover) a:not(:hover) {
+    opacity: 0.4;
+  }
 }
 
 /* nav list - submenu */
@@ -197,11 +203,6 @@
   color: var(--text-color);
   /* 子菜单链接 hover：其他链接变淡/恢复均用 0.3s，无延迟 */
   transition: opacity 0.3s;
-}
-
-/* 淡化未选中的字 */
-.nav__submenu:has(a:hover) a:not(:hover) {
-  opacity: 0.4;
 }
 
 /* ===== nav menu - right section ===== */
@@ -759,6 +760,11 @@
     transition:
       opacity 0.25s ease,
       visibility 0s calc(0.35s + 0);
+  }
+
+  /* 小屏：只有子菜单实际打开时，其他菜单项才变淡 */
+  .nav__list:has(.nav__item.is-open) .nav__item:not(.is-open) {
+    opacity: 0.4;
   }
 
   .nav__submenu > li {

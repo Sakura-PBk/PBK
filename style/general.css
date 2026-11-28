@@ -78,7 +78,8 @@ body {
   background-color: var(--page-background);
   color: var(--text-color);
 
-  height: 3000px;
+  height: 2000px; /* 暂时用于测试 */
+  position: relative; /* 让 body 成为 footer 的定位参照 */
   padding-top: 80px;
 
   transition:
@@ -92,6 +93,7 @@ ul {
 
 a {
   text-decoration: none;
+  color: inherit;
 }
 
 button {
