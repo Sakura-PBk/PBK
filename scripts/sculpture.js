@@ -8,7 +8,7 @@ gifSwitch.addEventListener("click", () => {
   currentIndex = (currentIndex + 1) % gifNames.length;
 
   const name = gifNames[currentIndex];
-  gifImage.src = `../images/gif/${name}.gif`;
+  gifImage.src = `../images/gif/${name}.webp`;
   gifImage.alt = name;
 });
 
