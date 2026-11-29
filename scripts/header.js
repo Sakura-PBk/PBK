@@ -130,6 +130,17 @@ desktopLayout.addEventListener("change", () => {
 // 栏目页进入时直接打开导航；主页仍默认关闭
 setNavigationOpen(Boolean(defaultItem));
 
+// 页面滚动时，收起导航和其他展开面板
+window.addEventListener(
+  "scroll",
+  () => {
+    setNavigationOpen(false);
+    closeLanguage();
+    closeSearch();
+  },
+  { passive: true },
+);
+
 /*=============== CHANGE LANGUAGE FUNCTION ===============*/
 const languageContainer = document.querySelector(".change-language-container");
 const currentLanguageButton = document.querySelector(".js-current-language");

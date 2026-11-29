@@ -915,6 +915,22 @@
   }
 }
 
+/* 小屏栏目页：展开其他菜单时，高亮该菜单及其子链接。 */
+@media (max-width: 600px) {
+  .nav__list:has(.is-current-section)
+    .nav__item.is-open:not(.is-current-section)
+    .nav__link,
+  .nav__list:has(.is-current-section)
+    .nav__item.is-open:not(.is-current-section)
+    .nav__submenu-toggle,
+  .nav__list:has(.is-current-section)
+    .nav__item.is-open:not(.is-current-section)
+    .nav__submenu
+    a {
+    opacity: 1;
+  }
+}
+
 /* 键盘操作同样突出当前焦点。 */
 .nav__list:has(.is-current-section) a:focus-visible,
 .nav__list:has(.is-current-section) button:focus-visible {
