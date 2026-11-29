@@ -78,7 +78,9 @@ body {
   background-color: var(--page-background);
   color: var(--text-color);
 
-  height: 100%; /* 暂时用于测试 */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   position: relative; /* 让 body 成为 footer 的定位参照 */
 
   transition:
