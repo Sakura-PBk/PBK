@@ -27,6 +27,8 @@
 @media screen and (max-width: 600px) {
   .footer {
     padding-left: 1.25rem;
+    padding-top: 4rem;
+    padding-bottom: 2rem;
     flex-direction: column-reverse;
     align-items: start;
     gap: 1rem;

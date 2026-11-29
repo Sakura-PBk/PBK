@@ -23,8 +23,7 @@
 
 @media screen and (min-width: 1301px) {
   /* 桌面端submenu展开时，header下移动画 */
-  .header:has(.nav__menu.show-menu .nav__item:hover > .nav__submenu),
-  .header:has(.nav__menu.show-menu .nav__item:focus-within > .nav__submenu) {
+  .header:has(.nav__menu.show-menu .nav__item.is-open > .nav__submenu) {
     padding-bottom: 2rem;
     /* 背景展开：等待 --animation-delay（当前 0.6s），再向下延伸 */
     transition-delay: var(--animation-delay), 0s;
@@ -146,13 +145,16 @@
   color: var(--text-color);
 }
 
-/* 中、大屏且主要输入设备支持悬停时，才启用悬停淡化 */
+/* 无当前栏目标记的页面（如主页）：保留原有悬停淡化 */
 @media (min-width: 601px) and (hover: hover) and (pointer: fine) {
-  .nav__list:has(.nav__item:hover) .nav__item:not(:hover) {
+  .nav__list:not(:has(.is-current-section)):has(.nav__item:hover)
+    .nav__item:not(:hover) {
     opacity: 0.4;
   }
 
-  .nav__submenu:has(a:hover) a:not(:hover) {
+  .nav__list:not(:has(.is-current-section))
+    .nav__submenu:has(a:hover)
+    a:not(:hover) {
     opacity: 0.4;
   }
 }
@@ -171,7 +173,7 @@
 
   opacity: 0;
   visibility: hidden;
-  /* 子菜单收起：hover 和内部焦点都离开后，等 0.6s，再淡出 0.3s
+  /* 子菜单收起：移除 is-open 后，等 0.6s，再淡出 0.3s
      visibility 在 0.9s 后隐藏（0.6s 等待 + 0.3s 淡出），改时长时同步修改 */
   transition:
     opacity 0.3s 0.6s,
@@ -186,10 +188,9 @@
   left: -13rem;
 }
 
-/* 桌面端：鼠标悬浮或焦点进入时展开子菜单 */
+/* 中、大屏：由 JavaScript 的 is-open 状态控制子菜单展开 */
 @media screen and (min-width: 601px) {
-  .nav__item:hover > .nav__submenu,
-  .nav__item:focus-within > .nav__submenu {
+  .nav__item.is-open > .nav__submenu {
     opacity: 1;
     visibility: visible;
     /* 子菜单展开：等 --animation-delay（当前 0.6s）后可见，再用 0.4s 淡入 */
@@ -529,7 +530,8 @@
   }
 
   .nav__item:hover,
-  .nav__item:focus-within {
+  .nav__item:focus-within,
+  .nav__item.is-open {
     padding-left: 1rem;
   }
 
@@ -544,9 +546,8 @@
       padding-left 0.4s;
   }
 
-  /* 悬浮展开子菜单 */
-  .nav__item:has(> .nav__submenu):hover,
-  .nav__item:has(> .nav__submenu):focus-within {
+  /* is-open 展开子菜单高度 */
+  .nav__item:has(> .nav__submenu).is-open {
     grid-template-rows: min-content 1fr;
   }
 
@@ -571,9 +572,8 @@
     margin-top: 1rem; /* 次级导航与主导航字之间的间距 */
   }
 
-  /* 悬浮展开子菜单*/
-  .nav__item:hover > .nav__submenu,
-  .nav__item:focus-within > .nav__submenu {
+  /* is-open 控制子菜单显现过渡 */
+  .nav__item.is-open > .nav__submenu {
     /* 子菜单显现速度  */
     transition:
       opacity 0.25s ease var(--animation-delay),
@@ -627,6 +627,20 @@
 
   .search-input-container input {
     padding-top: 0.2rem;
+  }
+}
+
+@media screen and (min-width: 601px) {
+  .nav__item:not(.is-open) > .nav__submenu {
+    pointer-events: none;
+
+    transition:
+      opacity 0.15s ease,
+      visibility 0s 0.15s;
+  }
+
+  .nav__item.is-open > .nav__submenu {
+    pointer-events: auto;
   }
 }
 
@@ -762,8 +776,9 @@
       visibility 0s calc(0.35s + 0);
   }
 
-  /* 小屏：只有子菜单实际打开时，其他菜单项才变淡 */
-  .nav__list:has(.nav__item.is-open) .nav__item:not(.is-open) {
+  /* 小屏主页：只有子菜单实际打开时，其他菜单项才变淡 */
+  .nav__list:not(:has(.is-current-section)):has(.nav__item.is-open)
+    .nav__item:not(.is-open) {
     opacity: 0.4;
   }
 
@@ -847,6 +862,63 @@
   .search-input-container input {
     padding-top: 0.2rem;
   }
+}
+
+/*=============== 栏目页导航高亮 ===============*/
+
+/* 父菜单项保持不透明，让当前栏目与当前链接能独立高亮。 */
+.nav__list:has(.is-current-section) .nav__item {
+  opacity: 1;
+}
+
+/* 栏目页默认淡化左侧链接与子菜单按钮，不影响右侧功能区。 */
+.nav__list:has(.is-current-section) .nav__link,
+.nav__list:has(.is-current-section) .nav__submenu-toggle,
+.nav__list:has(.is-current-section) .nav__submenu a {
+  opacity: 0.4;
+}
+
+.nav__list:has(.is-current-section) .nav__link,
+.nav__list:has(.is-current-section) .nav__submenu-toggle {
+  transition: opacity 0.3s;
+}
+
+/* 子菜单链接继续沿用原有 transition，保留小屏 padding-left 动画。 */
+
+/* 当前栏目及当前页面始终高亮，与 is-open 展开状态无关。 */
+.nav__list:has(.is-current-section)
+  .is-current-section
+  > .nav__item-heading
+  > .nav__link,
+.nav__list:has(.is-current-section)
+  .is-current-section
+  > .nav__item-heading
+  > .nav__submenu-toggle,
+.nav__list:has(.is-current-section) .is-current-section > .nav__link,
+.nav__list:has(.is-current-section) .nav__submenu a[aria-current="page"] {
+  opacity: 1;
+}
+
+/* 鼠标经过其他菜单时，该项也高亮，不取消当前栏目的高亮。 */
+@media (hover: hover) and (pointer: fine) {
+  .nav__list:has(.is-current-section)
+    .nav__item:hover
+    > .nav__item-heading
+    > .nav__link,
+  .nav__list:has(.is-current-section)
+    .nav__item:hover
+    > .nav__item-heading
+    > .nav__submenu-toggle,
+  .nav__list:has(.is-current-section) .nav__item:hover > .nav__link,
+  .nav__list:has(.is-current-section) .nav__submenu a:hover {
+    opacity: 1;
+  }
+}
+
+/* 键盘操作同样突出当前焦点。 */
+.nav__list:has(.is-current-section) a:focus-visible,
+.nav__list:has(.is-current-section) button:focus-visible {
+  opacity: 1;
 }
 
 .x {
