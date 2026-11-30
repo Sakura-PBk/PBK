@@ -1,3 +1,6 @@
+import { works } from "../data/works.js";
+
+// gif switch for mobile devices
 const gifSwitch = document.querySelector(".gif-switch");
 const gifImage = gifSwitch.querySelector("img");
 
@@ -12,6 +15,7 @@ gifSwitch.addEventListener("click", () => {
   gifImage.alt = name;
 });
 
+//music play function
 const musicIcon = document.querySelector(".gif-switch i");
 const music = document.querySelector("#background-music");
 
@@ -41,3 +45,34 @@ music.addEventListener("pause", () => {
 music.addEventListener("error", () => {
   musicIcon.classList.remove("is-active");
 });
+
+//generate html for sculpture grid
+const sculptureWorks = works
+  .filter((work) => {
+    return work.category === "sculpture";
+  })
+  .reverse();
+
+const worksGrid = document.querySelector("#works-grid");
+
+function renderSculptureGrid() {
+  let cardsHTML = "";
+
+  sculptureWorks.forEach((work, index) => {
+    cardsHTML += `
+      <div class="work-card">
+        <img
+          src='${work.cover}'
+          alt="${work.title}作品预览"
+          loading="${index < 4 ? "eager" : "lazy"}"
+        />
+        <p>${work.title}, ${work.year}</p>
+      </div>
+    `;
+  });
+
+  //在已有代码后面增加html
+  worksGrid.insertAdjacentHTML("beforeend", cardsHTML);
+}
+
+renderSculptureGrid();
