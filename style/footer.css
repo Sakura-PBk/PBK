@@ -12,6 +12,8 @@
   align-items: center;
   gap: 4rem;
 
+  position: relative;
+
   transition: background-color 0.5s ease;
 }
 
@@ -21,6 +23,37 @@
 
 .footer a:hover {
   padding-left: 1rem;
+}
+
+.footer-back-to-top {
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  font-size: 3rem;
+  line-height: 1;
+  color: gray;
+  cursor: pointer;
+}
+
+.footer-back-to-top i {
+  pointer-events: none;
+  transition: transform 0.4s;
+}
+
+.footer-back-to-top:hover i,
+.footer-back-to-top:focus-visible i {
+  transform: translateY(-0.5rem);
+}
+
+.footer-back-to-top:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 4px;
 }
 
 @media screen and (max-width: 600px) {

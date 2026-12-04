@@ -127,8 +127,9 @@ desktopLayout.addEventListener("change", () => {
   openSubmenu(defaultItem);
 });
 
-// 栏目页进入时直接打开导航；主页仍默认关闭
-setNavigationOpen(Boolean(defaultItem));
+// 只有允许自动展开、并且有当前栏目的页面，才自动打开导航。
+const autoOpen = document.body.dataset.navAutoOpen !== "false";
+setNavigationOpen(autoOpen && Boolean(defaultItem));
 
 // 页面滚动时，收起导航和其他展开面板
 window.addEventListener(

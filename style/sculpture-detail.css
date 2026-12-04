@@ -1,0 +1,320 @@
+/* ===== 整体布局 ===== */
+.work-detail {
+  padding: 6rem 0rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.work-content {
+  padding: 3rem 2.5rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+/* ===== 顶部主图 ===== */
+.work-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ===== 信息与导航 ===== */
+.work-toolbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.work-toolbar .work-breadcrumb {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+}
+
+.work-breadcrumb a {
+  font-weight: 600;
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+
+.work-breadcrumb a:hover {
+  opacity: 0.6;
+}
+
+.work-toolbar .work-navigation {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+}
+
+.work-navigation a {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.work-navigation i {
+  color: rgb(185, 185, 185);
+  font-size: 2rem;
+}
+
+/* 只让箭头产生位移动画 */
+.work-navigation .work-prev i,
+.work-navigation .work-next i {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+/* 鼠标悬浮在返回链接上：左箭头向左移动 */
+.work-navigation .work-prev:hover i {
+  transform: translateX(-0.5rem);
+}
+
+/* 悬浮在 work-next sculpture 文字或右箭头上：只移动右箭头 */
+.work-navigation .work-next:hover i {
+  transform: translateX(0.5rem);
+}
+
+.work-navigation .work-next p {
+  text-shadow:
+    -0.3px 0 0 transparent,
+    0.3px 0 0 transparent;
+  transition: text-shadow 0.3s ease;
+}
+
+.work-navigation .work-next:hover p {
+  text-shadow:
+    -0.3px 0 0 currentColor,
+    0.3px 0 0 currentColor;
+}
+
+/* ===== 作品介绍 ===== */
+.work-info {
+  display: flex;
+  flex-direction: column;
+  width: 33%;
+  gap: 2rem;
+}
+
+.work-info a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  align-self: flex-start;
+
+  font-size: 0.75rem;
+  color: gray;
+}
+
+.work-info a:hover {
+  font-weight: 600;
+}
+
+.work-description p {
+  text-indent: 2em;
+  line-height: 1.8;
+}
+
+/* 第二段开始，与上一段留一点距离 */
+.work-description p + p {
+  margin-top: 0.2em;
+}
+
+/* ===== 图片展示 ===== */
+.work-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 6rem 2rem;
+
+  padding-top: 2rem;
+}
+
+.work-gallery img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 40rem; /* 不超过这个高度 */
+
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+/* ===== 大图查看层 ===== */
+.image-viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 1rem;
+
+  background: var(--page-background);
+  color: var(--text-color);
+}
+
+/* 灯箱打开时，整体淡入 */
+.image-viewer[open] {
+  animation: viewer-fade-in 0.4s ease-out;
+}
+
+@keyframes viewer-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.image-viewer-stage {
+  width: 100%;
+  height: calc(100% - 6rem);
+  padding: 4rem 4rem 0;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.image-viewer-image {
+  /* 两张图片放在同一个网格位置 */
+  grid-area: 1 / 1;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 当前图片才显示 */
+.image-viewer-image.is-current {
+  opacity: 1;
+}
+.image-viewer-controls {
+  height: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.image-viewer-controls button {
+  padding: 1rem;
+}
+
+.image-viewer-prev,
+.image-viewer-next {
+  position: absolute;
+  left: 1rem;
+  top: calc(50% - 4rem);
+  font-size: 2rem;
+  color: var(--text-color);
+  text-shadow: white 0 0 5px;
+}
+
+.image-viewer-next {
+  left: auto;
+  right: 1rem;
+}
+
+.image-viewer-prev i,
+.image-viewer-next i {
+  display: inline-block;
+  pointer-events: none;
+  transition: transform 0.4s ease;
+}
+
+.image-viewer-prev:hover i {
+  transform: translateX(-1rem);
+}
+
+.image-viewer-next:hover i {
+  transform: translateX(1rem);
+}
+
+.image-viewer-close {
+  position: absolute;
+  right: 2rem;
+  top: 0.8rem;
+  font-size: 1.5rem;
+  color: var(--text-color);
+  transition: opacity 0.3s;
+}
+
+.image-viewer-close:hover {
+  opacity: 0.4;
+}
+
+/* 查看大图时，暂停底层页面滚动 */
+html.is-viewing-image {
+  overflow: hidden;
+}
+
+/* ===== 小屏适配 ===== */
+@media screen and (max-width: 1300px) {
+  .work-info {
+    width: 40%;
+  }
+}
+@media screen and (max-width: 1000px) {
+  .work-info {
+    width: 60%;
+  }
+
+  .work-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem 2rem;
+  }
+
+  .image-viewer-stage {
+    height: calc(100% - 2rem);
+    padding: 0;
+  }
+  .image-viewer-controls {
+    height: 2rem;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .work-content {
+    padding: 2rem 0.5rem;
+  }
+
+  .work-toolbar {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .work-info {
+    width: 82%;
+  }
+
+  .work-gallery {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 5rem;
+  }
+
+  .image-viewer {
+    padding: 0;
+  }
+}

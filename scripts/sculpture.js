@@ -61,12 +61,16 @@ function renderSculptureGrid() {
   sculptureWorks.forEach((work, index) => {
     cardsHTML += `
       <div class="work-card">
-        <img
-          src='${work.cover}'
-          alt="${work.title}作品预览"
-          loading="${index < 4 ? "eager" : "lazy"}"
-        />
-        <p>${work.title}, ${work.year}</p>
+        <a class="work-card-image" href="./sculpture/${work.id}.html">
+          <img
+            src="${work.cover}"
+            alt="${work.title}作品预览"
+            loading="${index < 4 ? "eager" : "lazy"}"
+          />
+        </a>
+        <p>
+          <a href="./sculpture/${work.id}.html">${work.title}, ${work.year}</a>
+        </p>
       </div>
     `;
   });
