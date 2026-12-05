@@ -138,15 +138,21 @@
   padding-top: 2rem;
 }
 
+/* 每个图片区域统一比例，宽高随网格一起缩放 */
+.work-gallery a {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
 .work-gallery img {
   display: block;
+  height: 100%;
   width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 40rem; /* 不超过这个高度 */
-
-  align-self: flex-start;
-  cursor: pointer;
+  max-width: none;
+  flex-shrink: 0;
 }
 
 /* ===== 大图查看层 ===== */
