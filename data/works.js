@@ -64,11 +64,18 @@ export const works = [
     cover: "../images/works/2025.9 福建建总雍玺湾/cover.webp",
   },
   {
-    id: "lvcheng-xiangbei",
-    title: "绿城湘北项目主入口雕塑",
+    id: "zhoushan-guixiangyuan-chuihongqiao",
+    title: "舟山桂香园垂虹桥",
+    year: 2025,
+    category: "sculpture",
+    cover: "../images/works/2025.11 舟山桂香园垂虹桥/cover.webp",
+  },
+  {
+    id: "lvcheng-xiangbei-yueyonghefeng",
+    title: "绿城湘北月咏和风",
     year: 2026,
     category: "sculpture",
-    cover: "../images/works/2026.4 绿城湘北项目主入口雕塑/cover.webp",
+    cover: "../images/works/2026.4 绿城湘北月咏和风/cover.webp",
   },
   {
     id: "jingan-xinda",

@@ -18,7 +18,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 7;
 
   object-fit: cover;
   object-position: center;
@@ -30,6 +30,7 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  position: relative;
 }
 
 .work-toolbar .work-breadcrumb {
@@ -47,6 +48,13 @@
 
 .work-breadcrumb a:hover {
   opacity: 0.6;
+}
+
+.work-toolbar .work-date {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
 }
 
 .work-toolbar .work-navigation {
@@ -98,6 +106,19 @@
 }
 
 /* ===== 作品介绍 ===== */
+.work-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(3rem, 8vw, 9rem);
+  align-items: start;
+}
+
+/* 两栏布局的宽度交给外层 Grid 控制。 */
+.work-overview > .work-info {
+  width: 100%;
+  min-width: 0;
+}
+
 .work-info {
   display: flex;
   flex-direction: column;
@@ -118,14 +139,83 @@
   font-weight: 600;
 }
 
+.work-description {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
 .work-description p {
-  text-indent: 2em;
   line-height: 1.8;
 }
 
-/* 第二段开始，与上一段留一点距离 */
-.work-description p + p {
-  margin-top: 0.2em;
+.work-description-more {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* 防止上面的 display: flex 覆盖 hidden 的隐藏效果 */
+.work-description-more[hidden] {
+  display: none;
+}
+
+.work-description-toggle {
+  align-self: flex-start;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: gray;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.work-description-toggle:hover {
+  color: var(--text-color);
+}
+
+/* ===== 右侧项目信息 ===== */
+.work-facts {
+  --facts-border: rgba(128, 128, 128, 0.18);
+  min-width: 0;
+  color: var(--text-color);
+  font-size: 0.8125rem;
+  line-height: 1.1;
+}
+
+.work-facts[hidden] {
+  display: none;
+}
+
+.work-facts h4 {
+  margin: 0;
+  padding: 0 0 0.75rem;
+  border-bottom: 1px solid var(--facts-border);
+  font-size: inherit;
+  font-weight: 500;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.work-facts dl {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  margin: 0;
+}
+
+.work-facts dt,
+.work-facts dd {
+  min-width: 0;
+  margin: 0;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--facts-border);
+  font-weight: 400;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.work-facts dt {
+  padding-right: 1.25rem;
 }
 
 /* ===== 图片展示 ===== */
@@ -280,6 +370,11 @@ html.is-viewing-image {
   }
 }
 @media screen and (max-width: 1000px) {
+  .work-overview {
+    grid-template-columns: minmax(0, 0.7fr);
+    row-gap: 2.5rem;
+  }
+
   .work-info {
     width: 60%;
   }
@@ -311,8 +406,23 @@ html.is-viewing-image {
     gap: 1rem;
   }
 
+  @media screen and (max-width: 600px) {
+    .work-hero {
+      aspect-ratio: 16 / 9;
+    }
+
+    .work-toolbar .work-date {
+      position: static;
+      transform: none;
+    }
+  }
+
+  .work-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .work-info {
-    width: 82%;
+    width: 100%;
   }
 
   .work-gallery {

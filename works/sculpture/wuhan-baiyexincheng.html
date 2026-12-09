@@ -36,186 +36,10 @@
   </head>
 
   <body data-page="sculpture" data-nav-auto-open="false">
+    <!-- 公共 Header 加载后替换这里；加载前保留首页链接。 -->
     <header class="header" id="header">
-      <nav class="nav_container">
-        <!-- toggle button -->
-        <button
-          class="nav__toggle"
-          id="nav-toggle"
-          type="button"
-          aria-label="打开菜单"
-          aria-expanded="false"
-          aria-controls="nav-menu"
-        >
-          <i class="ri-menu-line nav__icon-menu" aria-hidden="true"></i>
-          <i class="ri-close-large-line nav__icon-close" aria-hidden="true"></i>
-        </button>
-
-        <!-- website-name -->
+      <nav class="nav_container" aria-label="首页">
         <a href="../../index.html" class="website-name">PBK SAKURA</a>
-
-        <!-- nav-menu -->
-        <div class="nav__menu" id="nav-menu">
-          <!-- left section -->
-          <ul class="nav__list">
-            <li class="nav__item is-current-section">
-              <div class="nav__item-heading">
-                <a href="../sculpture.html" class="nav__link">
-                  <span>Works</span>
-                </a>
-
-                <button
-                  class="nav__submenu-toggle"
-                  type="button"
-                  aria-label="展开 Works 子菜单"
-                  aria-expanded="false"
-                  aria-controls="works-submenu"
-                >
-                  <i class="ri-shapes-line" aria-hidden="true"></i>
-                </button>
-              </div>
-
-              <!-- Works 的子菜单 -->
-              <ul class="nav__submenu" id="works-submenu">
-                <li>
-                  <a href="../sculpture.html" aria-current="page">Sculpture</a>
-                </li>
-                <li><a href="#">Art &amp; Design</a></li>
-                <li><a href="#">Drawing</a></li>
-                <li><a href="#">Digital</a></li>
-              </ul>
-            </li>
-
-            <li class="nav__item">
-              <a href="about.html" class="nav__link">
-                <span>About</span>
-                <i class="ri-contacts-line" aria-hidden="true"></i>
-              </a>
-            </li>
-
-            <li class="nav__item">
-              <div class="nav__item-heading">
-                <a href="#" class="nav__link">
-                  <span>Texts</span>
-                </a>
-
-                <button
-                  class="nav__submenu-toggle"
-                  type="button"
-                  aria-label="展开 Texts 子菜单"
-                  aria-expanded="false"
-                  aria-controls="texts-submenu"
-                >
-                  <i class="ri-quill-pen-ai-line" aria-hidden="true"></i>
-                </button>
-              </div>
-
-              <!-- Texts 的子菜单 -->
-              <ul class="nav__submenu submenu-texts" id="texts-submenu">
-                <li><a href="#">Reviews</a></li>
-                <li><a href="#">Reflections</a></li>
-              </ul>
-            </li>
-
-            <li class="nav__item">
-              <div class="nav__item-heading">
-                <a href="#" class="nav__link">
-                  <span>Traces</span>
-                </a>
-
-                <button
-                  class="nav__submenu-toggle"
-                  type="button"
-                  aria-label="展开 Traces 子菜单"
-                  aria-expanded="false"
-                  aria-controls="traces-submenu"
-                >
-                  <i class="ri-bookmark-3-line" aria-hidden="true"></i>
-                </button>
-              </div>
-
-              <!-- Traces 的子菜单 -->
-              <ul class="nav__submenu submenu-traces" id="traces-submenu">
-                <li><a href="#">Books</a></li>
-                <li><a href="#">Films &amp; TVs</a></li>
-                <li><a href="#">Animations</a></li>
-                <li><a href="#">Albums</a></li>
-              </ul>
-            </li>
-          </ul>
-
-          <!-- right-section -->
-          <div class="nav__actions">
-            <div class="nav__actions-item">
-              <!-- 语言切换 -->
-              <div class="change-language-container">
-                <button
-                  class="current-language js-current-language"
-                  aria-expanded="false"
-                  type="button"
-                >
-                  <span>ZH</span>
-                  <i aria-hidden="true" class="ri-arrow-down-double-line"></i>
-                </button>
-                <div class="language-options js-language-options">
-                  <button type="button">EN</button>
-                  <button type="button">JP</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- 主题切换 -->
-            <div class="nav__actions-item">
-              <button
-                class="change-mode-container"
-                id="mode-change"
-                type="button"
-                aria-label="日夜主题切换"
-              >
-                <i
-                  aria-hidden="true"
-                  class="ri-sun-line day-icon"
-                  id="light"
-                ></i>
-                <i
-                  aria-hidden="true"
-                  class="ri-moon-line night-icon"
-                  id="dark"
-                ></i>
-              </button>
-            </div>
-
-            <!-- 搜索功能 -->
-            <div class="nav__actions-item">
-              <div class="search-container" id="search-container">
-                <!-- 打开、关闭搜索栏 -->
-                <button
-                  class="search-toggle"
-                  id="search-toggle"
-                  type="button"
-                  aria-label="打开搜索"
-                  aria-expanded="false"
-                  aria-controls="search-panel"
-                >
-                  <i class="ri-search-line" aria-hidden="true"></i>
-                </button>
-
-                <div class="search-input-container" id="search-panel">
-                  <input
-                    type="text"
-                    placeholder="Search for a work, title, music ..."
-                    aria-label="搜索作品、标题或音乐"
-                  />
-
-                  <!-- 执行搜索 -->
-                  <button class="search-submit" type="button" aria-label="搜索">
-                    <i class="ri-arrow-right-long-line" aria-hidden="true"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </nav>
     </header>
 
@@ -233,7 +57,7 @@
               <p>/ 武汉柏叶新城</p>
             </div>
 
-            <p>JULY 2021</p>
+            <p class="work-date">JULY 2021</p>
 
             <div class="work-navigation">
               <a
@@ -253,22 +77,84 @@
             </div>
           </div>
 
-          <div class="work-info">
-            <h3>武汉柏叶新城</h3>
-            <p>材料与工艺待补充</p>
-            <div class="work-description">
-              <p>
-                武汉柏叶新城雕塑项目。这里将补充作品的设计理念、场地背景与创作过程。
-              </p>
-              <p>
-                以下图片展示项目的不同视角与细节，详细说明将在整理完成后更新。
-              </p>
+          <div class="work-overview">
+            <div class="work-info">
+              <h3>云上生长 | Above the Clouds</h3>
+
+              <div class="work-description">
+                <h4>设计理念 | Design Concept</h4>
+                <p>
+                  设计以树木与云朵为创作原型，将自然界中富有生命力的形态进行抽象与几何化重构，构建一个介于现实与想象之间的公共艺术空间。<br />
+
+                  通过树木向上生长的姿态、云朵轻盈聚合的形态，以及色彩、镂空结构与自然光影的相互作用，将自然元素融入现代商业建筑环境，为城市公共空间增添一份浪漫与童趣。
+                </p>
+
+                <div
+                  class="work-description-more"
+                  id="work-description-more"
+                  hidden
+                >
+                  <h4>01 天空之树 | Sky Trees</h4>
+                  <p>
+                    从树木的自然生长形态中提取造型语言，以舒展、交错的曲线构成树干，将繁茂的树冠转化为由三角形几何单元组成的镂空结构，并嵌入不同色系的透明玻璃。<br />
+
+                    三棵形态各异、高低错落的艺术树木围绕广场水景展开，弧形的树干与向外延伸的树冠形成富有韵律的空间轮廓，在保持广场视觉通透性的同时，构建具有围合感的景观焦点。<br />
+
+                    阳光穿过彩色玻璃，在地面形成随时间变化的斑斓光影，使雕塑与自然环境建立动态的联系，也为日常的商业空间带来富有幻想色彩的艺术体验。
+                  </p>
+                  <h4>02 云球 | Cloud Cluster</h4>
+                  <p>
+                    以云朵聚散无常的自然形态为灵感，通过大小不一的椭球体相互聚合、穿插，构成饱满而富有变化的雕塑形态。<br />
+
+                    雕塑表面采用不规则的镂空肌理，打破金属材质本身的厚重感，使光线能够在雕塑内外自由穿透，呈现如云朵般轻盈、朦胧的视觉效果。<br />
+
+                    圆润的轮廓与天空之树向上延伸的姿态形成对比，以更加柔和、亲切的尺度丰富商业街道中的步行体验，延续整个项目关于自然与幻想的艺术叙事。
+                  </p>
+                </div>
+
+                <button
+                  class="work-description-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="work-description-more"
+                >
+                  Read More
+                </button>
+              </div>
+
+              <a
+                href="https://mp.weixin.qq.com/s/6ASgHnLSJNflWTgbOJOHgQ"
+                target="_blank"
+                >项目总览与实景照片</a
+              >
             </div>
-            <a
-              href="https://mp.weixin.qq.com/s/6ASgHnLSJNflWTgbOJOHgQ"
-              target="_blank"
-              >项目总览与实景照片</a
-            >
+
+            <section class="work-facts" hidden>
+              <h4>
+                <span>Project Information</span>
+                <span>项目信息</span>
+              </h4>
+
+              <dl>
+                <dt>Location</dt>
+                <dd>Wuhan, China</dd>
+
+                <dt>Design Year</dt>
+                <dd>2021</dd>
+
+                <dt>Status</dt>
+                <dd>Completed</dd>
+
+                <dt>Material</dt>
+                <dd>
+                  Stainless Steel, Coloured Acrylic, White Fluorocarbon Coating,
+                  LED Lighting
+                </dd>
+
+                <dt>Credits</dt>
+                <dd>Hangzhou Wujiu Yijie Cultural and Creative Co.,Ltd.</dd>
+              </dl>
+            </section>
           </div>
 
           <div class="work-gallery">
@@ -352,8 +238,9 @@
       </div>
     </dialog>
 
-    <script src="../../scripts/header.js"></script>
+    <script type="module" src="../../scripts/load-header.js"></script>
     <script src="../../scripts/footer.js"></script>
     <script src="../../scripts/image-viewer.js"></script>
+    <script src="../../scripts/work-description.js"></script>
   </body>
 </html>

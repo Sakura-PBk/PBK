@@ -36,186 +36,10 @@
   </head>
 
   <body data-page="sculpture" data-nav-auto-open="false">
+    <!-- 公共 Header 加载后替换这里；加载前保留首页链接。 -->
     <header class="header" id="header">
-      <nav class="nav_container">
-        <!-- toggle button -->
-        <button
-          class="nav__toggle"
-          id="nav-toggle"
-          type="button"
-          aria-label="打开菜单"
-          aria-expanded="false"
-          aria-controls="nav-menu"
-        >
-          <i class="ri-menu-line nav__icon-menu" aria-hidden="true"></i>
-          <i class="ri-close-large-line nav__icon-close" aria-hidden="true"></i>
-        </button>
-
-        <!-- website-name -->
+      <nav class="nav_container" aria-label="首页">
         <a href="../../index.html" class="website-name">PBK SAKURA</a>
-
-        <!-- nav-menu -->
-        <div class="nav__menu" id="nav-menu">
-          <!-- left section -->
-          <ul class="nav__list">
-            <li class="nav__item is-current-section">
-              <div class="nav__item-heading">
-                <a href="../sculpture.html" class="nav__link">
-                  <span>Works</span>
-                </a>
-
-                <button
-                  class="nav__submenu-toggle"
-                  type="button"
-                  aria-label="展开 Works 子菜单"
-                  aria-expanded="false"
-                  aria-controls="works-submenu"
-                >
-                  <i class="ri-shapes-line" aria-hidden="true"></i>
-                </button>
-              </div>
-
-              <!-- Works 的子菜单 -->
-              <ul class="nav__submenu" id="works-submenu">
-                <li>
-                  <a href="../sculpture.html" aria-current="page">Sculpture</a>
-                </li>
-                <li><a href="#">Art &amp; Design</a></li>
-                <li><a href="#">Drawing</a></li>
-                <li><a href="#">Digital</a></li>
-              </ul>
-            </li>
-
-            <li class="nav__item">
-              <a href="about.html" class="nav__link">
-                <span>About</span>
-                <i class="ri-contacts-line" aria-hidden="true"></i>
-              </a>
-            </li>
-
-            <li class="nav__item">
-              <div class="nav__item-heading">
-                <a href="#" class="nav__link">
-                  <span>Texts</span>
-                </a>
-
-                <button
-                  class="nav__submenu-toggle"
-                  type="button"
-                  aria-label="展开 Texts 子菜单"
-                  aria-expanded="false"
-                  aria-controls="texts-submenu"
-                >
-                  <i class="ri-quill-pen-ai-line" aria-hidden="true"></i>
-                </button>
-              </div>
-
-              <!-- Texts 的子菜单 -->
-              <ul class="nav__submenu submenu-texts" id="texts-submenu">
-                <li><a href="#">Reviews</a></li>
-                <li><a href="#">Reflections</a></li>
-              </ul>
-            </li>
-
-            <li class="nav__item">
-              <div class="nav__item-heading">
-                <a href="#" class="nav__link">
-                  <span>Traces</span>
-                </a>
-
-                <button
-                  class="nav__submenu-toggle"
-                  type="button"
-                  aria-label="展开 Traces 子菜单"
-                  aria-expanded="false"
-                  aria-controls="traces-submenu"
-                >
-                  <i class="ri-bookmark-3-line" aria-hidden="true"></i>
-                </button>
-              </div>
-
-              <!-- Traces 的子菜单 -->
-              <ul class="nav__submenu submenu-traces" id="traces-submenu">
-                <li><a href="#">Books</a></li>
-                <li><a href="#">Films &amp; TVs</a></li>
-                <li><a href="#">Animations</a></li>
-                <li><a href="#">Albums</a></li>
-              </ul>
-            </li>
-          </ul>
-
-          <!-- right-section -->
-          <div class="nav__actions">
-            <div class="nav__actions-item">
-              <!-- 语言切换 -->
-              <div class="change-language-container">
-                <button
-                  class="current-language js-current-language"
-                  aria-expanded="false"
-                  type="button"
-                >
-                  <span>ZH</span>
-                  <i aria-hidden="true" class="ri-arrow-down-double-line"></i>
-                </button>
-                <div class="language-options js-language-options">
-                  <button type="button">EN</button>
-                  <button type="button">JP</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- 主题切换 -->
-            <div class="nav__actions-item">
-              <button
-                class="change-mode-container"
-                id="mode-change"
-                type="button"
-                aria-label="日夜主题切换"
-              >
-                <i
-                  aria-hidden="true"
-                  class="ri-sun-line day-icon"
-                  id="light"
-                ></i>
-                <i
-                  aria-hidden="true"
-                  class="ri-moon-line night-icon"
-                  id="dark"
-                ></i>
-              </button>
-            </div>
-
-            <!-- 搜索功能 -->
-            <div class="nav__actions-item">
-              <div class="search-container" id="search-container">
-                <!-- 打开、关闭搜索栏 -->
-                <button
-                  class="search-toggle"
-                  id="search-toggle"
-                  type="button"
-                  aria-label="打开搜索"
-                  aria-expanded="false"
-                  aria-controls="search-panel"
-                >
-                  <i class="ri-search-line" aria-hidden="true"></i>
-                </button>
-
-                <div class="search-input-container" id="search-panel">
-                  <input
-                    type="text"
-                    placeholder="Search for a work, title, music ..."
-                    aria-label="搜索作品、标题或音乐"
-                  />
-
-                  <!-- 执行搜索 -->
-                  <button class="search-submit" type="button" aria-label="搜索">
-                    <i class="ri-arrow-right-long-line" aria-hidden="true"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </nav>
     </header>
 
@@ -233,7 +57,7 @@
               <p>/ 杭州运河万科中心</p>
             </div>
 
-            <p>NOVEMBER 2021</p>
+            <p class="work-date">NOVEMBER 2021</p>
 
             <div class="work-navigation">
               <a
@@ -245,30 +69,94 @@
               ></a>
               <a
                 class="work-next"
-                aria-disabled="true"
-                aria-label="下一件作品（待添加）"
+                href="./mengchong-jianianhua.html"
+                aria-label="下一件作品：萌宠嘉年华快闪"
                 ><p>next sculpture</p>
                 <i class="ri-arrow-right-wide-line" aria-hidden="true"></i
               ></a>
             </div>
           </div>
 
-          <div class="work-info">
-            <h3>杭州运河万科中心</h3>
-            <p>材料与工艺待补充</p>
-            <div class="work-description">
-              <p>
-                杭州运河万科中心雕塑项目。这里将补充作品的设计理念、场地背景与创作过程。
-              </p>
-              <p>
-                以下图片展示项目的不同视角与细节，详细说明将在整理完成后更新。
-              </p>
+          <div class="work-overview">
+            <div class="work-info">
+              <h3>未来的轨迹 | Traces of the Future</h3>
+
+              <div class="work-description">
+                <h4>设计理念 | Design Concept</h4>
+                <p>
+                  以运动与未来探索为设计主题，从汽车的流线型轮廓与宇宙中的时空意象中汲取灵感，通过曲面、几何结构与光影的结合，将抽象的运动轨迹转化为具有空间感的艺术形态。<br />
+
+                  两组装置分别置于入口广场与中心广场，以不同的尺度与造型回应各自的空间环境。通过金属、玻璃与灯光的相互作用，在现代建筑群落中构建具有科技感与未来想象力的公共艺术景观。
+                </p>
+
+                <div
+                  class="work-description-more"
+                  id="work-description-more"
+                  hidden
+                >
+                  <h4>01 流动的轮廓 | Contours of Motion</h4>
+                  <p>
+                    以汽车富有速度感的流线型轮廓为创作原型，通过切片、抽象与重构，将完整的汽车形态简化为层层叠合的曲线结构。<br />
+
+                    雕塑采用金属框架与渐变玻璃相结合的形式，内部起伏的玻璃轮廓如同流动的气流，在连续的曲面之间形成丰富的视觉层次。随着观察角度与自然光线的变化，玻璃的透射与金属的反射共同呈现出富有流动感的视觉效果。<br />
+
+                    低矮而舒展的造型与入口广场的水平空间相融合，以简洁且具有辨识度的艺术形态，建立建筑与城市街道之间的视觉联系。
+                  </p>
+                  <h4>02 时空之门 | Portal of Time</h4>
+                  <p>
+                    以宇宙中的星环与时空通道为设计灵感，通过简洁而富有张力的环形轮廓，构建一座象征未来探索的艺术装置。<br />
+
+                    雕塑外部采用流畅的镜面金属曲面，将天空、建筑与周围景观纳入不断变化的反射画面；内部则通过多面几何切割形成具有晶体质感的反射界面，在不同角度下呈现丰富的色彩与光影变化。<br />
+
+                    夜间，嵌入雕塑轮廓的线性灯光进一步强化环形结构的空间感，营造出宛如通往另一维度的视觉意象。<br />
+
+                    开放式的环形结构将远处的建筑与自然景观纳入框景，以极具辨识度的几何形态，构成中心广场的视觉焦点与空间地标。
+                  </p>
+                </div>
+
+                <button
+                  class="work-description-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="work-description-more"
+                >
+                  Read More
+                </button>
+              </div>
+
+              <a
+                href="https://mp.weixin.qq.com/s/SJlLpMYZgacoXVTTNCxl9g"
+                target="_blank"
+                >项目总览与实景照片</a
+              >
             </div>
-            <a
-              href="https://mp.weixin.qq.com/s/SJlLpMYZgacoXVTTNCxl9g"
-              target="_blank"
-              >项目总览与实景照片</a
-            >
+
+            <section class="work-facts" hidden>
+              <h4>
+                <span>Project Information</span>
+                <span>项目信息</span>
+              </h4>
+
+              <dl>
+                <dt>Location</dt>
+                <dd>Hangzhou, China</dd>
+
+                <dt>Design Year</dt>
+                <dd>2021</dd>
+
+                <dt>Status</dt>
+                <dd>Completed</dd>
+
+                <dt>Material</dt>
+                <dd>
+                  Stainless Steel, Extra-clear Glass, Electroplated Sheet, LED
+                  Lighting
+                </dd>
+
+                <dt>Credits</dt>
+                <dd>Hangzhou Wujiu Yijie Cultural and Creative Co.,Ltd.</dd>
+              </dl>
+            </section>
           </div>
 
           <div class="work-gallery">
@@ -355,8 +243,9 @@
       </div>
     </dialog>
 
-    <script src="../../scripts/header.js"></script>
+    <script type="module" src="../../scripts/load-header.js"></script>
     <script src="../../scripts/footer.js"></script>
     <script src="../../scripts/image-viewer.js"></script>
+    <script src="../../scripts/work-description.js"></script>
   </body>
 </html>

@@ -1,9 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>武汉 k8 | PBK SAKURA</title>
+    <meta
+      name="description"
+      content="武汉 K8 雕塑项目《光的形态》，以光线的聚合与延展为设计线索，展示作品图片、设计理念与项目信息。"
+    />
 
     <link rel="icon" href="../../images/icons/website thumbnail.png" />
 
@@ -32,186 +36,10 @@
   </head>
 
   <body data-page="sculpture" data-nav-auto-open="false">
+    <!-- 公共 Header 加载后替换这里；加载前保留首页链接。 -->
     <header class="header" id="header">
-      <nav class="nav_container">
-        <!-- toggle button -->
-        <button
-          class="nav__toggle"
-          id="nav-toggle"
-          type="button"
-          aria-label="打开菜单"
-          aria-expanded="false"
-          aria-controls="nav-menu"
-        >
-          <i class="ri-menu-line nav__icon-menu" aria-hidden="true"></i>
-          <i class="ri-close-large-line nav__icon-close" aria-hidden="true"></i>
-        </button>
-
-        <!-- website-name -->
+      <nav class="nav_container" aria-label="首页">
         <a href="../../index.html" class="website-name">PBK SAKURA</a>
-
-        <!-- nav-menu -->
-        <div class="nav__menu" id="nav-menu">
-          <!-- left section -->
-          <ul class="nav__list">
-            <li class="nav__item is-current-section">
-              <div class="nav__item-heading">
-                <a href="../sculpture.html" class="nav__link">
-                  <span>Works</span>
-                </a>
-
-                <button
-                  class="nav__submenu-toggle"
-                  type="button"
-                  aria-label="展开 Works 子菜单"
-                  aria-expanded="false"
-                  aria-controls="works-submenu"
-                >
-                  <i class="ri-shapes-line" aria-hidden="true"></i>
-                </button>
-              </div>
-
-              <!-- Works 的子菜单 -->
-              <ul class="nav__submenu" id="works-submenu">
-                <li>
-                  <a href="../sculpture.html" aria-current="page">Sculpture</a>
-                </li>
-                <li><a href="#">Art &amp; Design</a></li>
-                <li><a href="#">Drawing</a></li>
-                <li><a href="#">Digital</a></li>
-              </ul>
-            </li>
-
-            <li class="nav__item">
-              <a href="about.html" class="nav__link">
-                <span>About</span>
-                <i class="ri-contacts-line" aria-hidden="true"></i>
-              </a>
-            </li>
-
-            <li class="nav__item">
-              <div class="nav__item-heading">
-                <a href="#" class="nav__link">
-                  <span>Texts</span>
-                </a>
-
-                <button
-                  class="nav__submenu-toggle"
-                  type="button"
-                  aria-label="展开 Texts 子菜单"
-                  aria-expanded="false"
-                  aria-controls="texts-submenu"
-                >
-                  <i class="ri-quill-pen-ai-line" aria-hidden="true"></i>
-                </button>
-              </div>
-
-              <!-- Texts 的子菜单 -->
-              <ul class="nav__submenu submenu-texts" id="texts-submenu">
-                <li><a href="#">Reviews</a></li>
-                <li><a href="#">Reflections</a></li>
-              </ul>
-            </li>
-
-            <li class="nav__item">
-              <div class="nav__item-heading">
-                <a href="#" class="nav__link">
-                  <span>Traces</span>
-                </a>
-
-                <button
-                  class="nav__submenu-toggle"
-                  type="button"
-                  aria-label="展开 Traces 子菜单"
-                  aria-expanded="false"
-                  aria-controls="traces-submenu"
-                >
-                  <i class="ri-bookmark-3-line" aria-hidden="true"></i>
-                </button>
-              </div>
-
-              <!-- Traces 的子菜单 -->
-              <ul class="nav__submenu submenu-traces" id="traces-submenu">
-                <li><a href="#">Books</a></li>
-                <li><a href="#">Films &amp; TVs</a></li>
-                <li><a href="#">Animations</a></li>
-                <li><a href="#">Albums</a></li>
-              </ul>
-            </li>
-          </ul>
-
-          <!-- right-section -->
-          <div class="nav__actions">
-            <div class="nav__actions-item">
-              <!-- 语言切换 -->
-              <div class="change-language-container">
-                <button
-                  class="current-language js-current-language"
-                  aria-expanded="false"
-                  type="button"
-                >
-                  <span>ZH</span>
-                  <i aria-hidden="true" class="ri-arrow-down-double-line"></i>
-                </button>
-                <div class="language-options js-language-options">
-                  <button type="button">EN</button>
-                  <button type="button">JP</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- 主题切换 -->
-            <div class="nav__actions-item">
-              <button
-                class="change-mode-container"
-                id="mode-change"
-                type="button"
-                aria-label="日夜主题切换"
-              >
-                <i
-                  aria-hidden="true"
-                  class="ri-sun-line day-icon"
-                  id="light"
-                ></i>
-                <i
-                  aria-hidden="true"
-                  class="ri-moon-line night-icon"
-                  id="dark"
-                ></i>
-              </button>
-            </div>
-
-            <!-- 搜索功能 -->
-            <div class="nav__actions-item">
-              <div class="search-container" id="search-container">
-                <!-- 打开、关闭搜索栏 -->
-                <button
-                  class="search-toggle"
-                  id="search-toggle"
-                  type="button"
-                  aria-label="打开搜索"
-                  aria-expanded="false"
-                  aria-controls="search-panel"
-                >
-                  <i class="ri-search-line" aria-hidden="true"></i>
-                </button>
-
-                <div class="search-input-container" id="search-panel">
-                  <input
-                    type="text"
-                    placeholder="Search for a work, title, music ..."
-                    aria-label="搜索作品、标题或音乐"
-                  />
-
-                  <!-- 执行搜索 -->
-                  <button class="search-submit" type="button" aria-label="搜索">
-                    <i class="ri-arrow-right-long-line" aria-hidden="true"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </nav>
     </header>
 
@@ -229,39 +57,92 @@
               <p>/ 武汉k8</p>
             </div>
 
-            <p>MAY 2021</p>
+            <p class="work-date">MAY 2021</p>
 
             <div class="work-navigation">
-              <a class="work-prev" href="" aria-label="上一件作品">
-                <i class="ri-arrow-left-wide-line" aria-hidden="true"></i
-              ></a>
               <a
                 class="work-next"
                 href="wuhan-baiyexincheng.html"
                 aria-label="下一件作品：武汉柏叶新城"
-                ><p>next sculpture</p>
+              >
+                <i class="ri-arrow-right-wide-line" aria-hidden="true"></i>
+                <p>next sculpture</p>
                 <i class="ri-arrow-right-wide-line" aria-hidden="true"></i
               ></a>
             </div>
           </div>
 
-          <div class="work-info">
-            <h3>武汉 K8 / 光之檐</h3>
+          <div class="work-overview">
+            <div class="work-info">
+              <h3>光的形态 | The Shape of Light</h3>
 
-            <p>不锈钢， 表面氟碳漆</p>
-            <div class="work-description">
-              <p>
-                以自然光线为设计灵感，探索光在空间中的不同形态。通过线性构件的重复、交织与渐变，将无形的光线转化为具有体积和层次的艺术装置。
-              </p>
-              <p>
-                设计结合建筑的几何形态与周围景观，在两个不同的空间节点中，分别呈现光线的聚合与延展。以通透的结构、富有韵律的线条以及昼夜变化的光影效果，营造轻盈而富有秩序的空间体验。
-              </p>
+              <div class="work-description">
+                <h4>设计理念 | Design Concept</h4>
+                <p>
+                  以自然光线为设计灵感，探索光在空间中的不同形态。通过线性构件的重复、交织与渐变，将无形的光线转化为具有体积和层次的艺术装置。<br />
+                  设计结合建筑的几何形态与周围景观，在两个不同的空间节点中，分别呈现光线的聚合与延展。以通透的结构、富有韵律的线条以及昼夜变化的光影效果，营造轻盈而富有秩序的空间体验。
+                </p>
+
+                <div
+                  class="work-description-more"
+                  id="work-description-more"
+                  hidden
+                >
+                  <h4>01 光之匣 | Lighting House</h4>
+                  <p>
+                    以光线的穿透与交织为灵感，通过多层线性框架的重复排列，构建出一个通透的立体空间。
+                    纵横交错的线条形成丰富的视觉层次，随着观察角度的变化，呈现出不同的疏密关系与几何轮廓。白色构件与建筑立面相呼应，在自然光下呈现轻盈、透明的视觉效果；夜间通过暖色灯光的渲染，使装置由内而外散发柔和的光芒，成为建筑前场的视觉焦点。
+                  </p>
+                  <h4>02 光之檐 | Lighting Eaves</h4>
+                  <p>
+                    延续光线的设计语言，将其转化为沿建筑界面水平展开的线性装置。
+                    以连续排列的金属构件形成两端渐收、中央下垂的弧形轮廓，模拟阳光倾洒与扩散的自然形态。古铜色线条在排列与叠加中形成细腻的光影层次，与建筑舒展的水平界面相融合，为原本简洁的立面增添温暖而富有节奏的视觉变化。
+                    两处装置以统一的线性语言，分别回应独立的景观空间与连续的建筑界面，共同构成一组关于光的空间表达。
+                  </p>
+                </div>
+
+                <button
+                  class="work-description-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="work-description-more"
+                >
+                  Read More
+                </button>
+              </div>
+
+              <a
+                href="https://mp.weixin.qq.com/s/KDjRR6821Fe1dFVOzxvLzw"
+                target="_blank"
+                >项目总览与实景照片</a
+              >
             </div>
-            <a
-              href="https://mp.weixin.qq.com/s/KDjRR6821Fe1dFVOzxvLzw"
-              target="_blank"
-              >项目总览与实景照片</a
-            >
+
+            <section class="work-facts" hidden>
+              <h4>
+                <span>Project Information</span>
+                <span>项目信息</span>
+              </h4>
+
+              <dl>
+                <dt>Location</dt>
+                <dd>Wuhan, China</dd>
+
+                <dt>Design Year</dt>
+                <dd>2021</dd>
+
+                <dt>Status</dt>
+                <dd>Completed</dd>
+
+                <dt>Material</dt>
+                <dd>
+                  Stainless Steel, White Fluorocarbon Coating, LED Lighting
+                </dd>
+
+                <dt>Credits</dt>
+                <dd>Hangzhou Wujiu Yijie Cultural and Creative Co.,Ltd.</dd>
+              </dl>
+            </section>
           </div>
 
           <div class="work-gallery">
@@ -306,21 +187,27 @@
       </div>
 
       <div class="image-viewer-controls">
-        <button class="image-viewer-prev" type="button">
+        <button class="image-viewer-prev" type="button" aria-label="上一张图片">
           <i class="ri-arrow-left-wide-fill"></i>
         </button>
         <span class="image-viewer-count" aria-live="polite"></span>
-        <button class="image-viewer-next" type="button">
+        <button class="image-viewer-next" type="button" aria-label="下一张图片">
           <i class="ri-arrow-right-wide-fill"></i>
         </button>
-        <button class="image-viewer-close" type="button" autofocus>
+        <button
+          class="image-viewer-close"
+          type="button"
+          aria-label="关闭图片查看器"
+          autofocus
+        >
           <i class="ri-close-large-line"></i>
         </button>
       </div>
     </dialog>
 
-    <script src="../../scripts/header.js"></script>
+    <script type="module" src="../../scripts/load-header.js"></script>
     <script src="../../scripts/footer.js"></script>
     <script src="../../scripts/image-viewer.js"></script>
+    <script src="../../scripts/work-description.js"></script>
   </body>
 </html>
